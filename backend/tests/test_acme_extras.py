@@ -21,7 +21,7 @@ from tests.test_acme import (CHALL, DIRECTORY, PEBBLE, ChallTestSrvProvider, nee
 import os
 EAB_DIRECTORY = 'https://127.0.0.1:14001/dir'
 EAB_KID = 'kid-1'
-EAB_KEY = os.getenv('EAB_HMAC_KEY', 'test-hmac-key-do-not-use-in-production')
+EAB_KEY = os.getenv('EAB_HMAC_KEY', 'ZmFrZS1obWFjLWtleS1mb3ItdGVzdGluZy1kby1ub3QtdXNl')
 
 
 # ------------------------------------------------------------------ ARI certificate id (RFC 9773 appendix A)
