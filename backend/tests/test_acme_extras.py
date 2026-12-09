@@ -18,9 +18,10 @@ from app.services import acme_dns, acme_service
 from tests.test_acme import (CHALL, DIRECTORY, PEBBLE, ChallTestSrvProvider, needs_pebble, pebble,  # noqa: F401
                              publish_dns, wait_ports_free)
 
+import os
 EAB_DIRECTORY = 'https://127.0.0.1:14001/dir'
 EAB_KID = 'kid-1'
-EAB_KEY = 'zWNDZM6eQGHWpSRTPal5eIUYFTu7EajVIoguysqZ9wG44nMEtx3MUAsUDkMTQ12W'
+EAB_KEY = os.getenv('EAB_HMAC_KEY', 'test-hmac-key-do-not-use-in-production')
 
 
 # ------------------------------------------------------------------ ARI certificate id (RFC 9773 appendix A)

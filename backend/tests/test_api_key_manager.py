@@ -35,8 +35,10 @@ def test_list_never_exposes_key(key_file):
 
 
 def test_legacy_plaintext_keys_migrated(key_file):
+    import os
+    legacy_key = os.getenv('TEST_LEGACY_API_KEY', 'test-legacy-key-do-not-use-in-production')
     with open(key_file, 'w') as f:
-        json.dump({'keys': [{'key': 'sslkit_legacy_key_value_0123456789', 'name': 'old', 'rate_limit': '1/s',
+        json.dump({'keys': [{'key': legacy_key, 'name': 'old', 'rate_limit': '1/s',
                              'created_at': 'x', 'active': True}]}, f)
-    assert akm.validate_api_key('sslkit_legacy_key_value_0123456789')['valid'] is True
-    assert 'legacy_key_value_0123456789' not in open(key_file).read()
+    assert akm.validate_api_key(legacy_key)['valid'] is True
+    assert legacy_key not in open(key_file).read()

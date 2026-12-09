@@ -3,6 +3,7 @@ from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 import os
+import tempfile
 
 from app.utils.env import sanitize_env
 
@@ -21,7 +22,7 @@ def create_app():
     # Configuration
     app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
     app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
-    app.config['UPLOAD_FOLDER'] = '/tmp/secnet-toolkit'
+    app.config['UPLOAD_FOLDER'] = tempfile.mkdtemp(prefix='secnet-toolkit-')
     
     # The bundled frontend is same-origin behind nginx, so CORS is off unless origins are listed
     # explicitly (e.g. CORS_ORIGINS=https://tools.example.com for a separately hosted frontend).
