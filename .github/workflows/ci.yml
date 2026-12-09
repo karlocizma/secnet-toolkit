@@ -72,7 +72,7 @@ jobs:
           path: frontend/node_modules
           key: node-modules-${{ runner.os }}-22-${{ hashFiles('frontend/package-lock.json') }}
       - if: steps.deps.outputs.cache-hit != 'true'
-        run: npm ci --no-audit --no-fund
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
       - run: npm test -- --watchAll=false
         env:
           CI: 'true'
@@ -96,7 +96,7 @@ jobs:
           path: frontend/node_modules
           key: node-modules-${{ runner.os }}-22-${{ hashFiles('frontend/package-lock.json') }}
       - if: steps.deps.outputs.cache-hit != 'true'
-        run: npm ci --no-audit --no-fund
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
       # Babel/ESLint caches: restored from the newest earlier run and refreshed every time.
       - uses: actions/cache@v6
         with:
