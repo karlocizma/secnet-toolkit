@@ -5,6 +5,7 @@ updates:
   - package-ecosystem: pip
     directory: /backend
     schedule: {interval: weekly}
+    cooldown: 7
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -14,6 +15,7 @@ updates:
   - package-ecosystem: npm
     directory: /frontend
     schedule: {interval: weekly}
+    cooldown: 7
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
@@ -23,18 +25,21 @@ updates:
   - package-ecosystem: docker
     directory: /backend
     schedule: {interval: monthly}
+    cooldown: 7
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: docker
     directory: /frontend
     schedule: {interval: monthly}
+    cooldown: 7
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule: {interval: monthly}
+    cooldown: 7
     groups:
       actions:
         patterns: ["*"]

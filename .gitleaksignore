@@ -1,0 +1,12 @@
+# Gitleaks ignore file for secnet-toolkit
+# These are test fixtures, documentation placeholders, and UI hint text — not real secrets.
+
+backend/tests/test_acme_extras.py
+backend/tests/test_api_key_manager.py
+backend/tests/test_ssl_utils.py
+frontend/src/components/PrivateCA.js
+frontend/src/components/CertificateConverter.js
+frontend/src/components/KeyCertificateMatch.js
+frontend/src/components/KeyValidator.js
+README.md
+QUICK_START_NEW_FEATURES.md
