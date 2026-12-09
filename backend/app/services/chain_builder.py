@@ -4,6 +4,7 @@ Missing intermediates are downloaded from the certificate's Authority Informatio
 (AIA "CA Issuers") URL; completeness is judged against the Mozilla root store bundled with
 `certifi`. The result is ready to use as `fullchain.pem`.
 """
+import logging
 import re
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -13,6 +14,8 @@ from urllib.parse import urlsplit
 import certifi
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
+
+logger = logging.getLogger(__name__)
 from cryptography.hazmat.primitives.serialization import pkcs7
 from OpenSSL import SSL, crypto
 
@@ -95,7 +98,8 @@ def _load_downloaded(body: bytes) -> List[x509.Certificate]:
             certs = loader(body)
             if certs:
                 return certs
-        except Exception:
+        except Exception as e:
+            logger.warning(f"Cert loader {loader.__name__} failed: {e}")
             continue
     return []
 
@@ -238,8 +242,8 @@ def fetch_served_chain(hostname: str, port: int = 443) -> List[x509.Certificate]
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as e:
+            logger.warning(f"Failed to close connection: {e}")
         sock.close()
 
 

@@ -19,14 +19,15 @@ SCHEMA: Dict[str, Dict[str, Any]] = {
     # --- alerts
     'ALERT_THRESHOLDS': {'group': 'alerts', 'type': 'csv_ints', 'default': '30,14,7,1', 'min': 0, 'max': 3650},
     'ALERT_CHECK_INTERVAL_HOURS': {'group': 'alerts', 'type': 'float', 'default': '12', 'min': 0, 'max': 720},
-    'ALERT_WEBHOOK_URL': {'group': 'alerts', 'type': 'url', 'secret': True},
-    'ALERT_TEAMS_WEBHOOK_URL': {'group': 'alerts', 'type': 'https_url', 'secret': True},
+    'ALERT_WEBHOOK_URL': {'group': 'alerts', 'type': 'url', 'secret': True},  # nosec B105 - 'secret': True is a schema flag, not a password
+    'ALERT_TEAMS_WEBHOOK_URL': {'group': 'alerts', 'type': 'https_url', 'secret': True},  # nosec B105 - 'secret': True is a schema flag, not a password
     'APP_URL': {'group': 'alerts', 'type': 'url'},
     # --- email
     'SMTP_HOST': {'group': 'email', 'type': 'str', 'max_len': 255},
     'SMTP_PORT': {'group': 'email', 'type': 'int', 'default': '587', 'min': 1, 'max': 65535},
     'SMTP_USER': {'group': 'email', 'type': 'str', 'max_len': 255},
-    'SMTP_PASSWORD': {'group': 'email', 'type': 'str', 'secret': True, 'max_len': 512},
+    'SMTP_PASSWORD': {'group': 'email', 'type': 'str', 'secret': True,  # nosec B105 - 'secret': True is a schema flag, not a password
+                      'max_len': 512},
     'SMTP_STARTTLS': {'group': 'email', 'type': 'bool', 'default': 'true'},
     'ALERT_EMAIL_FROM': {'group': 'email', 'type': 'str', 'max_len': 255},
     'ALERT_EMAIL_TO': {'group': 'email', 'type': 'emails'},

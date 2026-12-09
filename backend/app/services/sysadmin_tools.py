@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import logging
 import os
 import ipaddress
 import math
@@ -10,6 +11,8 @@ from datetime import datetime
 from email.parser import Parser
 from email.utils import parsedate_to_datetime
 from typing import Dict, List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
 
 import dns.exception
 import dns.resolver
@@ -624,9 +627,9 @@ def generate_password_bundle(config: Dict):
     encryption_config = config.get('encryption') or {}
     encryption_result = {
         'enabled': False,
-        'encrypted_password': None,
-        'key': None,
-        'key_source': None
+        'encrypted_password': None,  # nosec B105 - None is an init value, not a password
+        'key': None,  # nosec B105 - None is an init value, not a password
+        'key_source': None,  # nosec B105 - None is an init value, not a password
     }
 
     if encryption_config.get('enabled'):
@@ -670,8 +673,8 @@ def _format_dns_record(record_type: str, rdata):
             strings = getattr(rdata, 'strings', None)
             if strings:
                 return ''.join(part.decode('utf-8') for part in strings)
-        except Exception:
-            pass
+        except Exception as e:
+            logger.warning(f"Failed to decode DNS TXT strings: {e}")
         text = rdata.to_text().strip('"')
         return text.replace('""', '"')
     if record_type == 'NS':

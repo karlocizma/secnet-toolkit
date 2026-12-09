@@ -1,4 +1,5 @@
 import ipaddress
+import logging
 import select
 import socket
 import ssl
@@ -10,6 +11,8 @@ from OpenSSL import SSL, crypto
 
 from app.utils.ssl_utils import get_certificate_info
 from app.utils.net_safety import safe_create_connection, safe_get, safe_post
+
+logger = logging.getLogger(__name__)
 
 
 def check_ssl_certificate(hostname, port=443, timeout=10):
@@ -164,8 +167,8 @@ def check_certificate_chain(hostname, port=443, timeout=10):
         finally:
             try:
                 ssl_conn.shutdown()
-            except Exception:
-                pass
+            except Exception as e:
+                logger.warning(f"Failed to shutdown SSL connection: {e}")
             ssl_conn.close()
             sock.close()
 
@@ -241,14 +244,15 @@ def _verify_chain(cert_chain: List[crypto.X509]) -> Tuple[bool, Optional[str]]:
     try:
         if cafile or capath:
             store.load_locations(cafile=cafile or None, capath=capath or None)
-    except Exception:
+    except Exception as e:
         # Continue even if default CA load fails
-        pass
+        logger.warning(f"Failed to load default CA locations: {e}")
 
     for cert in cert_chain[1:]:
         try:
             store.add_cert(cert)
-        except Exception:
+        except Exception as e:
+            logger.warning(f"Failed to add cert to store: {e}")
             continue
 
     try:
@@ -509,7 +513,8 @@ def check_crl_status(certificate_pem):
                 
             except requests.RequestException:
                 continue
-            except Exception:
+            except Exception as e:
+                logger.warning(f"CRL retrieval failed: {e}")
                 continue
         
         return {

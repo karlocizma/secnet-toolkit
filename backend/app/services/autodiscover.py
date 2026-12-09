@@ -15,7 +15,7 @@ from typing import Dict, List, Optional
 from urllib.parse import urljoin, urlsplit
 import defusedxml.ElementTree as ET
 from defusedxml.common import DefusedXmlException
-from xml.etree.ElementTree import Element
+from xml.etree.ElementTree import Element  # nosec B405 - Element used only as type hint; parsing uses defusedxml
 
 import dns.exception
 import dns.resolver

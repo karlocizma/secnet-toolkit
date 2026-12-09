@@ -1,11 +1,14 @@
 """Records state-changing requests and refused logins in the audit log (see services/audit_log.py)."""
 import hmac
+import logging
 import os
 from typing import Callable, Dict, Optional, Tuple
 
 from flask import request
 
 from app.services import audit_log
+
+logger = logging.getLogger(__name__)
 
 # (method, route without the /api prefix) -> (action, target(body, view_args, response) -> str, detail(...) -> dict)
 Extractor = Callable[[Dict, Dict, Dict], object]
@@ -94,8 +97,8 @@ def after_request(response):
         args = request.view_args or {}
         audit_log.record(action, actor=actor(), ip=client_ip(), target=_safe(target_fn, body, args, resp_json),
                          detail=_safe(detail_fn, body, args, resp_json) or {}, result='success' if status < 400 else 'failed', status=status)
-    except Exception:  # auditing must never break a request
-        pass
+    except Exception as e:  # auditing must never break a request
+        logger.warning(f"Audit logging failed: {e}")
     return response
 
 

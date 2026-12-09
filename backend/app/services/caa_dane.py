@@ -4,6 +4,7 @@ Everything here is outbound only: DNS lookups and, for the TLSA check, one TLS c
 and no credentials are involved.
 """
 import hashlib
+import logging
 import re
 from typing import Dict, List, Optional, Tuple
 
@@ -13,6 +14,8 @@ import dns.resolver
 from cryptography import x509
 from cryptography.hazmat.primitives import serialization
 from OpenSSL import SSL
+
+logger = logging.getLogger(__name__)
 
 from app.services.deliverability import _resolver, valid_domain
 from app.services.ssl_checker import pyopenssl_handshake
@@ -304,8 +307,8 @@ def _fetch_peer_chain(host: str, port: int, timeout: float = 10) -> List[bytes]:
     finally:
         try:
             conn.shutdown()
-        except Exception:
-            pass
+        except Exception as e:
+            logger.warning(f"Failed to shutdown connection: {e}")
         conn.close()
         sock.close()
 

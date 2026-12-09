@@ -95,12 +95,16 @@ def analyze_dmarc_reports(items: List[Dict], lookup_ptr: bool = True) -> Dict:
                          (f" (first problem: {errors[0]['file']}: {errors[0]['error']})" if errors else ''))
 
     sources: Dict[str, Dict] = defaultdict(lambda: {
-        'count': 0, 'pass': 0, 'dkim_pass': 0, 'spf_pass': 0, 'dispositions': Counter(), 'header_from': set(),
+        'count': 0,  # nosec B105 - default count value, not a password
+        'pass': 0, 'dkim_pass': 0, 'spf_pass': 0, 'dispositions': Counter(), 'header_from': set(),
         'dkim_domains': set(), 'spf_domains': set(), 'overrides': set(), 'reporters': set()})
-    daily: Dict[str, Dict] = defaultdict(lambda: {'total': 0, 'pass': 0})
+    daily: Dict[str, Dict] = defaultdict(lambda: {'total': 0,  # nosec B105 - default count value, not a password
+                                                    'pass': 0})
     reporters: Dict[str, Dict] = defaultdict(lambda: {'reports': 0, 'messages': 0})
     policies: Dict[str, Dict] = {}
-    by_domain: Dict[str, Dict] = defaultdict(lambda: {'total': 0, 'pass': 0, 'days': set(), 'sources': defaultdict(lambda: {'count': 0, 'pass': 0})})
+    by_domain: Dict[str, Dict] = defaultdict(lambda: {'total': 0,  # nosec B105 - default count value, not a password
+                                                        'pass': 0,  # nosec B105 - default count value, not a password
+                                                        'days': set(), 'sources': defaultdict(lambda: {'count': 0, 'pass': 0})})  # nosec B105 - default count values, not passwords
     begins, ends = [], []
     totals = Counter()
 

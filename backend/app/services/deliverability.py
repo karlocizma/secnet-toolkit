@@ -334,7 +334,8 @@ def parse_dmarc_report(xml_text: str) -> Dict:
         raise ValueError('Not a DMARC aggregate report (no <feedback> root element)')
     meta = root.find('report_metadata')
     policy = root.find('policy_published')
-    sources: Dict[str, Dict] = defaultdict(lambda: {'count': 0, 'pass': 0, 'dkim_pass': 0, 'spf_pass': 0,
+    sources: Dict[str, Dict] = defaultdict(lambda: {'count': 0,  # nosec B105 - default count value, not a password
+                                                    'pass': 0, 'dkim_pass': 0, 'spf_pass': 0,
                                                     'dispositions': Counter(), 'header_from': set(),
                                                     'dkim_domains': set(), 'spf_domains': set(), 'overrides': set()})
     total = passed = 0
