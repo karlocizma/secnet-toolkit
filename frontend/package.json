@@ -14,7 +14,7 @@
     "glob": "^14.0.2",
     "i18next": "^27.2.11",
     "i18next-browser-languagedetector": "^7.0.1",
-    "minimatch": "^11.0.1",
+    "minimatch": "^11.0.12",
     "moment": "^2.31.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -72,6 +72,9 @@
     "sockjs": {
       "uuid": "^11.1.1"
     },
-    "webpack-dev-middleware": "^7.4.6"
+    "webpack-dev-middleware": "^7.4.6",
+    "webpack-dev-server": "^6.2.1",
+    "minimatch": "^11.0.12",
+    "websocket-driver": "^0.8.3"
   }
 }
